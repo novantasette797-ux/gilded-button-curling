@@ -1,282 +1,263 @@
 (() => {
-  'use strict';
+  "use strict";
 
-  // The number keys follow this order, starting with 1.
   const calls = [
-    {
-      name: 'Draw',
-      hint: 'Finish in the house'
-    },
-    {
-      name: 'Guard',
-      hint: 'Sit in front of the house'
-    },
-    {
-      name: 'Takeout',
-      hint: 'Knock a rival out of play'
-    },
-    {
-      name: 'Freeze',
-      hint: 'Stop touching a rival stone'
-    }
+    { name: "Draw", hint: "Finish in the house" },
+    { name: "Guard", hint: "Sit in front of the house" },
+    { name: "Takeout", hint: "Knock a rival out of play" },
+    { name: "Freeze", hint: "Stop touching a rival stone" }
   ];
 
-  // Mabel keeps a little bench by the ice.
+  // Mabel measures distances in the small things on her bench.
   const mabel = {
     start: [
-      "Apron off, paws warm. Let's set some gold!",
-      "I saved a lovely bit of gold for this sheet.",
-      "Mind my tail, love. I'm lining up the first cut.",
-      "Fresh ice! Like opening a brand new jewel box.",
-      "Come closer, dear. Watch what a light touch can do.",
-      "I've put down my loupe. Time to trust my eyes."
+      "Apron off, tail brushed, gold ready!",
+      "Come see what a fox can make with cold tools.",
+      "I saved my brightest six for you, Professor.",
+      "My paws still smell of polish. Lovely!",
+      "Let's put a little shine on this pond.",
+      "I've hung the shop bell on the broom today."
     ],
 
     draw: [
-      "There we are, a little gold in the setting.",
-      "Doesn't that warm up the house?",
-      "Slipped in as sweetly as a pin through silk.",
-      "Oh, that ring suits us beautifully.",
-      "Just where I'd put a maker's mark.",
-      "A spot in the house for my little nugget!"
+      "A little gold for the heart of the house.",
+      "Look how the rings frame it, love!",
+      "That's just where I'd set a pearl.",
+      "In it goes, snug as a signet on a paw.",
+      "A fine spot to catch the firelight.",
+      "I'd put that one in the shop window."
     ],
 
     guard: [
-      "A gold clasp out front to keep things safe.",
-      "That'll make a snug little shelter, love.",
-      "I've put a latch on the jewel box.",
-      "A good setting protects what's inside.",
-      "There's our watchfox at the door.",
-      "A little gold leaf across the entrance."
+      "A brass latch for our front door!",
+      "There's a little insurance for the good silver.",
+      "Stay there, sweetheart. Mind the till.",
+      "A nice stout clasp across the approach.",
+      "Now they'll need a jeweller's eye to get by.",
+      "That should keep the draught off my treasures."
     ],
 
     takeout: [
-      "Out pops the turquoise! Lovely clean work.",
-      "There, a little more room for gold.",
-      "That teal bead's rolled right off the bench.",
-      "One tap with the mallet did it, dear.",
-      "Away it goes! I'll save that one for another piece.",
-      "Teal came loose as easy as a milk tooth."
+      "One tap in the right place frees the setting.",
+      "There's room for a new stone now!",
+      "Out popped the turquoise. I'll fetch it later.",
+      "My little hammer still knows its trade.",
+      "Clean off the bench in one sweet stroke!",
+      "Oh, that rang like a good gold coin."
     ],
 
     freeze: [
-      "Look, love, a matching pair!",
-      "Snug as two links in a bracelet.",
-      "I couldn't slip a gold thread between those two.",
-      "Gold against teal. Now that's a pretty brooch.",
-      "A perfect join and we didn't need solder.",
-      "Cheek to cheek, the little darlings."
+      "Two colours in one setting. How pretty!",
+      "I couldn't slip gold leaf between those two.",
+      "A perfect join without a speck of solder.",
+      "Hold close, dear. The ice is chilly.",
+      "I'd wear that pair on a brooch.",
+      "Linked up like the ends of a bracelet."
     ],
 
     hog: [
-      "Oh, pet, you stopped a whisker too soon.",
-      "That one needed a firmer tap on the bench.",
-      "Short of the line! My paws went soft.",
-      "I measured that chain a few links short.",
-      "Too little push behind that little lump of gold.",
-      "Didn't clear the hog line. Back in the pouch, love."
+      "Oh, short of the line by a pawful of patience.",
+      "I spent too little gold on that push.",
+      "That one needs another turn at the bellows.",
+      "Poor thing ran out of shine before the line.",
+      "A soft touch has its limits, I see.",
+      "Back in the pouch with you, sleepy nugget."
     ],
 
     miss: [
-      "Ah, I marked the wrong spot with my awl.",
-      "A pretty curve, just shy of the pattern.",
-      "Even a fox can lose the scent, dear.",
-      "That didn't quite fit the setting I had in mind.",
-      "A slipped stitch in the beadwork. Never mind.",
-      "I owe that one another look through the loupe."
+      "A little crooked. Happens even with a loupe.",
+      "My paw slipped a whisker's width.",
+      "Well, I did draw a lovely curve.",
+      "That'll teach me to measure with my tail.",
+      "I had a different design in mind, dear.",
+      "Let's melt that idea down and try again."
     ],
 
     out: [
-      "Oh my, straight out of the jewel box!",
-      "Another bead under the floorboards.",
-      "That bit of gold has gone exploring.",
-      "Too much hammer, love. Off it went.",
-      "Somebody catch my runaway trinket!",
-      "There goes a good day's polishing."
+      "There goes a week's wages over the edge.",
+      "Too much swing in the hammer!",
+      "That gold's off to see the countryside.",
+      "Rolled right out of my display case.",
+      "Fetch the velvet tray, we've got a runaway!",
+      "Even a fox can't catch that one now."
     ]
   };
 
-  // Professor Hoot treats each delivery as a classroom demonstration.
+  // The professor treats the pond as a rather large blackboard.
   const hoot = {
     start: [
-      "Class is in session. Kindly face the button.",
-      "I shall begin with a practical demonstration.",
-      "Good evening. Today's subject is friction.",
-      "Please keep all quills clear of the sheet.",
-      "My notes are in order. The ice remains to be seen.",
-      "Attendance taken. Two scholars and a great deal of ice."
+      "Class will convene on the ice.",
+      "Six specimens of teal await examination.",
+      "Attend closely. I shall demonstrate friction.",
+      "My notes are dry. Let us keep them so.",
+      "An evening lecture suits an owl admirably.",
+      "Please reserve all hooting until the conclusion."
     ],
 
     draw: [
-      "Teal has secured a seat in the house.",
-      "Observe the final position. It carries marks.",
-      "Within the rings, as the diagram suggests.",
-      "A draw. You may underline that.",
-      "The house admits one visiting fellow.",
-      "A tidy example of knowing when to stop."
+      "The house has acquired a resident scholar.",
+      "I refer you to the teal dot in the diagram.",
+      "The rings appear to agree with my estimate.",
+      "An inside position. Quite civilised.",
+      "That merits a small tick in the margin.",
+      "A satisfactory application of elementary geometry."
     ],
 
     guard: [
-      "Office hours are closed. Kindly go around.",
-      "An obstacle for the next student to consider.",
-      "Access to the house now requires some ingenuity.",
-      "A useful preliminary to a longer argument.",
-      "That should discourage the direct approach.",
-      "The doorkeeper has taken up residence."
+      "Office hours are now by appointment only.",
+      "A useful obstacle for the next candidate.",
+      "Access to the house is somewhat academic.",
+      "I leave the detour as an exercise.",
+      "There sits the first line of my defence.",
+      "A modest barrier to higher learning."
     ],
 
     takeout: [
-      "Gold is excused for the remainder of the end.",
-      "A brief lecture on the transfer of momentum.",
-      "One fewer variable. How refreshing.",
-      "I believe that settles the question of tenure.",
-      "Strike that gold entry from the register.",
-      "The visiting specimen has left the laboratory."
+      "The opposing thesis has left the pond.",
+      "One fewer variable. Excellent.",
+      "Gold is excused for the remainder of this end.",
+      "Observe the transfer of momentum. Briefly.",
+      "That disposes of the principal objection.",
+      "A vacancy has arisen in the front row."
     ],
 
     freeze: [
-      "Separation is now a rather delicate problem.",
-      "Two bodies in contact. Sketch them, please.",
-      "A joint appointment, effective immediately.",
-      "Even my thinnest bookmark would struggle there.",
-      "The distance between surfaces is zero.",
-      "I see the two have formed a committee."
+      "We shall treat these as a single volume.",
+      "Contact confirmed by both of my spectacles.",
+      "A study in remarkably close collaboration.",
+      "The separation rounds down to zero.",
+      "Even my thinnest footnote would struggle there.",
+      "Two stones sharing one very small desk."
     ],
 
     hog: [
-      "An incomplete submission. Short of the line.",
-      "My estimate of friction was optimistic.",
+      "An incomplete journey earns incomplete credit.",
+      "The line remains regrettably distant.",
+      "I seem to have overestimated inertia.",
       "A premature conclusion to a promising paper.",
-      "The hog line remains regrettably distant.",
-      "Insufficient speed. Spare me the footnotes.",
-      "That stone has withdrawn before qualifying."
+      "That specimen failed the entrance requirement.",
+      "Friction has submitted a persuasive rebuttal."
     ],
 
     miss: [
-      "The evidence has declined to support my thesis.",
-      "A small discrepancy. Visible from the back row.",
-      "We shall omit that example from the second edition.",
-      "An instructive error. I trust you took notes.",
-      "My diagram appears to need revision.",
-      "That was the control experiment, naturally."
+      "My diagram was considerably more convincing.",
+      "A discrepancy worth sleeping on.",
+      "I shall amend the second decimal place.",
+      "Kindly disregard the preceding demonstration.",
+      "The intended result remains theoretical.",
+      "One of my assumptions has gone astray."
     ],
 
     out: [
-      "Beyond the scope of today's lecture.",
-      "That stone is on sabbatical.",
-      "The experiment has exceeded its allotted space.",
-      "An excellent exit velocity. Unfortunately.",
-      "Teal has left the field of study.",
-      "Please extend the graph onto a second page."
+      "Beyond the scope of this lecture.",
+      "The specimen has departed for fieldwork.",
+      "I neglected to specify an upper bound.",
+      "Teal has taken an unscheduled sabbatical.",
+      "The pond ends sooner than my calculations do.",
+      "An impressive distance in the wrong discipline."
     ]
   };
 
   const endings = {
     gold: [
-      "Gold takes the end. Mabel adds a bead to her tally.",
-      "The closest stone wears gold this end.",
-      "Mabel scores. Her tail sweeps the ice in celebration.",
-      "Chalk up the end for the goldsmith.",
-      "Gold gets the nod from the measuring stick."
+      "Mabel stamps this end with her maker's mark.",
+      "The scorer dips a pen in gold.",
+      "A bright addition to the fox's tally.",
+      "Gold gets the nod from the measuring crew.",
+      "The cottage rings its little bell for Mabel."
     ],
 
     teal: [
-      "Teal takes the end. Hoot adjusts his spectacles.",
-      "The professor earns the marks this end.",
-      "Closest to the button, a flash of teal.",
-      "Hoot records a score in very small handwriting.",
-      "The count favors teal this end."
+      "The professor adds a figure to the teal column.",
+      "This end goes into the owl's notebook.",
+      "A ripple of applause from the teal scarves.",
+      "Hoot permits himself a small, precise bow.",
+      "The scorer chalks one up for scholarship."
     ],
 
     blank: [
-      "A blank end. The hammer stays put.",
-      "No points. The same side throws last again.",
-      "Two neat zeros go up on the board.",
-      "The chalk gets a rest this end.",
-      "Neither side scores. Carry the hammer forward."
+      "Fresh ice, same arithmetic.",
+      "The chalk stays in the scorer's pocket.",
+      "Two round zeros on a round pond.",
+      "The hammer stays put after a quiet end.",
+      "Both columns get a little goose egg."
     ],
 
     win: [
-      "Mabel wins the match! A golden finish.",
-      "The match goes to gold. Hoot tips his cap.",
-      "Victory for Mabel! She's already engraving the date.",
-      "Gold wins! The fox takes a bow at center ice.",
-      "Mabel claims the match and a round of applause."
+      "The Gilded Button is yours to wear!",
+      "A place on the mantel awaits your prize.",
+      "The whole bank stands to cheer your victory.",
+      "Your name goes on the ribbon tonight.",
+      "Take your bow before the kettle whistles!"
     ],
 
     lose: [
-      "Professor Hoot takes the match for teal.",
-      "Teal wins! Mabel offers a warm paw.",
-      "The professor wins by the final count.",
-      "Match to Hoot. His feathers are quite puffed up.",
-      "Victory for teal. The professor permits himself a smile."
+      "Your rival takes the Button home tonight.",
+      "A fine contest ends in your opponent's favour.",
+      "The other bench gets the victory biscuits.",
+      "This year's ribbon bears your rival's name.",
+      "Your opponent wins. There's tea for two inside."
     ],
 
     extra: [
-      "All square. Bring out the stones for another end.",
-      "A tie! The professor extends the lesson.",
-      "Still level. Mabel rolls up her sleeves again.",
-      "An extra end will give them another shot at the button.",
-      "The tally is even. Back to the hack!"
+      "Level after all that. Light another lantern!",
+      "The ribbon must wait for an extra end.",
+      "A tie sends both brooms back to work.",
+      "Still even. The kettle can simmer a little longer.",
+      "Another end will give the judges something to do."
     ]
   };
 
-  // Keep these in the same order as the call buttons.
   const plans = [
     [
-      "Draw gently into the rings.",
-      "Find a quiet spot in the house.",
-      "Let it slow near the button.",
-      "Curl past the traffic and settle inside."
+      "Ease a draw into the rings.",
+      "Find a clear path to the button.",
+      "Save just enough weight for the house.",
+      "Pick a landing spot inside the paint."
     ],
     [
-      "Leave a guard in front.",
-      "Block the easy lane to the house.",
-      "Ease up short of the rings.",
-      "Give the next draw some cover."
+      "Park a guard on the approach.",
+      "Close the lane before the rings.",
+      "Leave cover out in front.",
+      "Block the straight route home."
     ],
     [
-      "Drive a rival stone out.",
-      "Pick a target and throw firmly.",
-      "Clear a rival from the sheet.",
-      "Line up a clean hit on teal."
+      "Send their stone beyond the boundary.",
+      "Choose a target and throw firmly.",
+      "Drive the rival clear of play.",
+      "Line up a decisive hit."
     ],
     [
-      "Come to rest against a rival.",
-      "Ease up until the stones just touch.",
-      "Nestle close without a bump.",
-      "Leave no gap against the other stone."
+      "Nestle against the rival.",
+      "Take the speed off before contact.",
+      "Aim for a featherlight kiss.",
+      "Settle tight against their stone."
     ]
   ];
 
-  // Each list owns its place in the rotation, even across changes of turn.
+  // Each collection remembers its own place across intervening shots.
   const positions = new Map();
-  const speakers = [mabel, hoot];
 
-  function nextLine(lines) {
+  function next(lines) {
     const index = positions.get(lines) ?? 0;
-    const following = (index + 1) % lines.length;
-    positions.set(lines, following);
+    positions.set(lines, (index + 1) % lines.length);
     return lines[index];
-  }
-
-  function result(team, event) {
-    const speaker = speakers[team];
-    return nextLine(speaker[event]);
-  }
-
-  function finish(key) {
-    return nextLine(endings[key]);
-  }
-
-  function plan(i) {
-    return nextLine(plans[i]);
   }
 
   window.ButtonVoices = {
     calls,
-    result,
-    finish,
-    plan
+
+    result(team, event) {
+      const speaker = team === 0 ? mabel : hoot;
+      return next(speaker[event]);
+    },
+
+    finish(key) {
+      return next(endings[key]);
+    },
+
+    plan(i) {
+      return next(plans[i]);
+    }
   };
 })();

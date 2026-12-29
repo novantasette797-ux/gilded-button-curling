@@ -2,29 +2,30 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-// Give the contest runner's destination priority over the local override.
+// Let the contest runner choose the destination ahead of the local override.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || '/output';
 
-// A new build may start with none of the parent directories in place.
+// A clean runner may have none of the parent directories yet.
 await mkdir(outputDir, { recursive: true });
 
-// Resolve both source trees beside this module so the launch directory can vary.
+// Anchor sources to this module so launching from another directory works too.
 const game = new URL('./game/', import.meta.url);
 const screenshots = new URL('./screenshots/', import.meta.url);
 
-// Preserve the directory names that the dossier builder scans.
+// Preserve the relative paths used by the game and the screenshot gallery.
 await cp(game, join(outputDir, 'game'), { recursive: true });
 await cp(screenshots, join(outputDir, 'screenshots'), { recursive: true });
 
-// Apply the submission limits to the staged copies once both transfers finish.
+// Inspect the staged copies with the entry's text, image and game budgets.
 const dossier = await buildDossier(outputDir, {
   text_max_bytes: 163840,
   screenshots: {
     max: 4,
-    max_bytes: 262144,
+    max_bytes: 262144
   },
   game_max_files: 993,
-  game_max_bytes: 50331648,
+  game_max_bytes: 50331648
 });
 
-await writeFile(join(outputDir, 'dossier.json'), dossier, 'utf8');
+// Keep the report beside the folders it describes for easy inspection.
+await writeFile(join(outputDir, 'dossier.json'), JSON.stringify(dossier, null, 2) + '\n');

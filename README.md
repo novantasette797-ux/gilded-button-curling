@@ -4,42 +4,42 @@
 [![Rank](https://make.fun/badge/best-curling-game-20261228-2125/novantasette797-ux/gilded-button-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard)
 [![Reward](https://make.fun/badge/best-curling-game-20261228-2125/novantasette797-ux/gilded-button-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
 
+Mabel the fox goldsmith throws gold stones. Professor Hoot throws teal.
+They meet on the cottage pond to play for a tiny gilded sun.
+
 ## How to play
 
-Play gold as Mabel the fox against Professor Hoot's teal stones. A match lasts
-4 ends. You alternate throws with 6 stones each per end. The side with the
-**hammer** throws last and gets the final chance to change the score.
+Play four ends with six stones each per end. The side with the hammer throws last.
+Aim for the button at the centre of the scoring rings, also called the house.
+The side closest to the button scores one point for each stone in the house
+closer than the opponent's nearest stone. A tie after four ends goes to an extra end.
 
-Aim for the button at the center of the rings. Only one side scores per end.
-Count one point for each stone in the house closer to the button than the
-opponent's closest stone. The side that scores gives up the hammer for the
-next end. A blank end leaves the hammer where it was.
+Call your shot before throwing.
 
-## Call your shot
-
-| Key | Shot | Goal |
+| Key | Call | Goal |
 | --- | --- | --- |
-| 1 | Draw | Finish in the house. |
-| 2 | Guard | Stop in front of the house to block a lane. |
-| 3 | Takeout | Knock a rival stone out of play. |
-| 4 | Freeze | Come to rest touching a rival stone. |
+| 1 | Draw | Land in the house. |
+| 2 | Guard | Protect the approach to the house. |
+| 3 | Takeout | Knock an opposing stone out of play. |
+| 4 | Freeze | Come to rest touching an opposing stone. |
 
-## Deliver the stone
-
-1. Aim with the mouse or arrow keys. Use **A** and **D** to adjust curl.
-2. Hold **Space** or press and hold the mouse button to build power.
-   Release to throw.
-3. Hold **S** for sustained sweeping or tap **S** for short bursts.
-
-Press **M** to mute or restore sound.
+Aim with the mouse or arrow keys. Use **A** and **D** to adjust curl.
+Hold **Space** or the mouse button to build power, then release to throw.
+Hold **S** for sustained sweeping or tap it for short bursts. Press **M** to mute.
 
 ## Screenshot states
 
-Use the `__shot` query parameter to select a view.
+Set the `__shot` query parameter in the game URL to select a view.
 
 | Query | View |
 | --- | --- |
-| `?__shot=aim` | Lining up a throw |
-| `?__shot=sweep` | Sweeping during delivery |
+| `?__shot=aim` | Preparing a throw |
+| `?__shot=sweep` | Sweeping a moving stone |
 | `?__shot=house` | Stones around the button |
 | `?__shot=final` | Match result |
+
+## Cottage stories
+
+`game/story.js` defines `window.ButtonStory`. Its collections cover the cottage's
+history, the spectators along the bank, a story beat for each end and trophy lines
+for both champions.
