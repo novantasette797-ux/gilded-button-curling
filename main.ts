@@ -27,6 +27,4 @@ const dossier = await buildDossier(outputDir, {
   game_max_bytes: 50331648,
 });
 
-// Indent the report so individual entries are easy to inspect.
-const report = JSON.stringify(dossier, null, 2);
-await writeFile(join(outputDir, 'dossier.json'), report + '\n', 'utf8');
+await writeFile(join(outputDir, 'dossier.json'), dossier, 'utf8');
