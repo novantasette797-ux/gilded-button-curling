@@ -28,4 +28,4 @@ const dossier = await buildDossier(outputDir, {
 });
 
 // Keep the report beside the folders it describes for easy inspection.
-await writeFile(join(outputDir, 'dossier.json'), JSON.stringify(dossier, null, 2) + '\n');
+await writeFile(join(outputDir, 'dossier.json'), dossier);
